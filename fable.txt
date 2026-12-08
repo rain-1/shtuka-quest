@@ -1,0 +1,93 @@
+Not the core of it, no. The architecture around it, partly, and the file you uploaded already gives some of that away.
+
+**What I can't do.** The definition is the thing people like Manin, Deninger, Connes and Scholze have circled for decades. The result apparently came from an unreleased model working at a scale of millions of lines of checked code. I'm a different model in one conversation, and anything I proposed as "the absolute shtuka" would be a guess I couldn't verify. A plausible-sounding definition is easy to produce; several F1-geometries already exist, and none of them carries the proof.
+
+**What I can do.** Statements leak structure. Reading the file as evidence about the proof rather than the theorems, a few things stand out:
+
+- **The namespaces name a route.** The curve-height results sit under `Parshin` and `MilnorWood`, and there is a whole file called `BogomolovMiyaokaYau` bounding invariants of stable models of curves by discriminant and bad-reduction terms. Parshin showed in the 1980s that an arithmetic Bogomolov–Miyaoka–Yau inequality would imply abc and effective Mordell. So the spine may be that inequality, with the new definition used to prove it.
+- **The constants show the order of deduction.** Bounds climb through Ackermann levels (16, 17, 19, 21, 26, 28) and through an iterated `jump` operator applied 4, 5, 6, 7, 16, 22, 23, 24 times. Each step up is probably one result being fed into the next, so the dependency graph can largely be reconstructed.
+- **Some results are visibly corollaries.** Skolem and the Fueter–Pólya statements live under `Roth.Subspace`, so they come from the effective subspace theorem, not from anything new.
+
+This is inference from names, and Alpöge warns the archive contains "some garbage," so treat it as a lead, not a finding.
+
+If you want, I can do that properly: go through all the files in the upload and produce a map of which claimed result appears to depend on which, where the classical implications are known, and where a new ingredient must be entering. That would tell you where the unknown definition has to be doing its work, which is as close as anyone outside can get before the proofs are released.
+
+
+The arrows are inferred from shared vocabulary and from how the constants are built, not from proofs, and Alpöge warns the names include "some garbage."
+
+## What the evidence is
+
+**The abc module is the root library.** Its namespace, `AbcStatement`, is reused in 15 of the 41 modules, including Mordell, Shafarevich, Szpiro, Vojta, Skolem and the field-counting results. The Bombieri–Lang heights module builds its main object, a pair with a "truncated count" of primes, inside that namespace. So the higher-dimensional results are phrased as generalisations of abc.
+
+**The bounds come in two sizes.**
+
+| Layer | Results | Size of constants |
+|---|---|---|
+| Tower | abc, Roth, Ridout, subspace, Mordell for plane curves, Szpiro, Vojta's conjecture, Serre uniformity, field counts | Two to nine stacked exponentials |
+| Ackermann | Torsion (level 6), uniform Mordell count (11), Faltings and Bombieri–Lang (16–19), Zilber–Pink (20–26), Shafarevich (28), Lang–Silverman (32) | Fixed levels of the Ackermann function |
+
+**The second layer is the first one pushed through repeated induction.** The file defines an operator `jump` that iterates a bound a number of times set by the bound itself, and states that each application costs one Ackermann level. The base it starts from is built from two constants, `constantZero` and `blockSize`, that also appear in the subspace-theorem constant chain in the Fueter–Pólya module. Seven jumps give the constant for effective Faltings, five more give the abelian-variety result at level 17, and one more gives level 18.
+
+**Three corollary groups are labelled as such.** Skolem and positivity sit under `Roth.Subspace`. Szpiro, sum-product and the abelian coset results sit under `Corollaries`. Fueter–Pólya sits under `Deduction`.
+
+## Where the new ingredient must enter
+
+- **It cannot be confined to curves.** Classically, a uniform abc gives Vojta for curves, effective Mordell, Szpiro and Roth. It does not give the subspace theorem or Vojta in higher dimensions. Both carry tower-size constants here, the same size class as abc, so they look like primary outputs. The definition would have to yield Vojta's inequality in all dimensions, with abc as the one-dimensional case.
+- **It probably isn't needed below that.** The Ackermann layer looks like conventional induction on top of the tower layer, costly but not new in kind.
+- **The zeta column is disconnected.** The ERH, Artin and Dedekind modules share no namespace with anything else and have no constants. The Artin module also has a different file header from the other 40. Whatever links zeros to heights is the part the archive doesn't show.
+
+## What the RH write-ups add
+
+Two expert notes describe the first proof in terms that line up with this archive:
+
+- The auxiliary object, shown to be both small and large, is a lattice of automorphic forms on unitary groups assembled from a long chain of theta lifts.
+- Hilbert–Samuel estimates are what bound the arithmetic degrees of the integral lattices of sections.
+
+The curve modules here are built from the same kind of object. The Bogomolov–Miyaoka–Yau and sharp Mordell statements are inequalities on arithmetic degrees of lattices of sections of powers of the canonical bundle, normalised at every place.
+
+The connection is suggestive. Stepanov's method and the Thue–Siegel–Roth method are both auxiliary-function arguments. Classical Roth is ineffective because the auxiliary function needs several good approximations at once, and an arithmetic-degree bound strong enough to remove that need would give effective Roth and abc together. That is my guess at the common mechanism, not something the file states.
+
+One further pattern: nearly every statement avoids integral models. Varieties are given by function fields and valuation rings, curves as subalgebras of Laurent series with heights read off from disc radii at each place, and Shimura varieties as integer Lie lattices. That treats all places, finite and infinite, symmetrically.
+
+Want me to put this on a Whiteboard?
+
+
+
+I tried, and I get as far as what the definition has to do, with decent evidence from the archive. I do not get the object itself, and the last section says where my attempt stops.
+
+## My best reconstruction
+
+**The definition supplies a derivative in the arithmetic direction.** More exactly, an arithmetic Kodaira–Spencer map: a way to differentiate an object over a number field F "with respect to the integers," with values in a metrized line bundle Ω on Spec O_F of degree log|disc F|, plus log of the conductor once bad primes are allowed as poles.
+
+## Why I think so
+
+**Every headline inequality has the same right-hand side.** It is always (1+ε)·(log-discriminant + log-conductor) + C. Under the classical dictionary this is the degree of Ω_B(log S) on a curve B of genus q with s bad points, namely 2q − 2 + s.
+
+**The slopes match the function-field theorems exactly.** I checked the constants in the file against the function-field versions:
+
+| Archive statement | Slope in the file | Function-field theorem |
+|---|---|---|
+| Height conjecture (abelian varieties) | g/2, stated as sharp | Arakelov inequality, deg ω ≤ (g/2)(2q−2+s) |
+| Bogomolov–Miyaoka–Yau, canonical degree | 2g−2 on the discriminant, min(2g−2, 3ν) at bad primes | ω² ≤ (2g−2)(2q−2+s), and c₁² ≤ 3c₂ |
+| Bogomolov–Miyaoka–Yau, node count | 4g+2 | δ ≤ (4g+2)(2q−2+s) |
+| Sharp Mordell, abc | 1 | Tautological inequality for the derivative of a section |
+
+**Over function fields, all four are proved the same way.** One differentiates along the base to get a nonzero map into Ω_B(log S), then compares degrees. For abelian varieties the map is Kodaira–Spencer, from the Hodge bundle to its dual twisted by Ω, and taking determinants gives slope g/2 in one line.
+
+**The archive's vocabulary is cotangent vocabulary.** The namespaces are `MilnorWood`, `Parshin`, `AmpleCotangent`, `LogCotangent` and `Brody`. Integrality of forms at finite primes is defined through logarithmic differentials du/u, and heights of pointed curves through disc radii at every place.
+
+## Where "shtuka" would fit
+
+This part is looser. A shtuka is a bundle on a product of two copies of the curve, modified along "legs." For a number field the product would be Spec ℤ × Spec O_F over a deeper base, with the leg on the diagonal. The conormal bundle of that diagonal is the natural candidate for Ω, and restricting the shtuka to the diagonal's first-order neighbourhood would give the Kodaira–Spencer map.
+
+Pieces of this exist locally. Prismatic cohomology gives such a structure at each prime p, with the Sen operator acting as a p-adic derivative. Buium's arithmetic Kodaira–Spencer class also gives one derivative per prime. Hodge theory gives the analogue at the infinite place.
+
+What nobody has is the global object that makes these local derivatives into sections of a single line bundle with a product formula. I think that is the definition.
+
+## Where my attempt stops
+
+- **The ε.** An exact arithmetic derivative would give these inequalities with ε = 0, which is known to be false for Szpiro. So the map's norms must be only almost bounded, and controlling the excess is the actual proof. I can't reconstruct that.
+- **The zeta side.** Stepanov needs a Frobenius, not a derivative. I don't see how the same object yields ERH, and the archive gives no hint.
+- **Verification.** This fits the constants, but so would other mechanisms that happen to reproduce the function-field dictionary.
+
+The guess is testable once the definition is out: it should attach to any abelian variety over F a nonzero map from its Hodge bundle to its dual, twisted by a rank-one object of degree log|disc| + log(conductor). If it does nothing like that, I'm wrong.
