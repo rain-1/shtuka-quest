@@ -1,0 +1,13 @@
+range 3 9973 eligible 2179410 hits 1863 1852 rr 1.0059 difference per case 0.00596
+range 3 251 eligible 72998 hits 957 976 rr 0.9805 difference per case -0.0103
+range 257 4999 eligible 1091959 hits 757 746 rr 1.0147 difference per case 0.00596
+range 5003 9973 eligible 1014453 hits 149 130 rr 1.1462 difference per case 0.0103
+range 103 9973 eligible 2151076 hits 1145 1118 rr 1.0242 difference per case 0.01463
+range 1009 9973 eligible 1909863 hits 505 520 rr 0.9712 difference per case -0.00813
+case SE, CI 0.04574855695902558 -0.08370511201909385 0.0956292312602864
+all 4 ordinary 703745 528 1581
+per control draw [618 623 622] [624 649 579]
+largest prime contributions [(np.float64(-9.333), np.int64(13)), (np.float64(8.0), np.int64(29)), (np.float64(-5.667), np.int64(17)), (np.float64(-5.667), np.int64(53)), (np.float64(5.667), np.int64(73)), (np.float64(-4.667), np.int64(61)), (np.float64(4.667), np.int64(317)), (np.float64(3.667), np.int64(47)), (np.float64(3.333), np.int64(19)), (np.float64(3.333), np.int64(193)), (np.float64(3.333), np.int64(373)), (np.float64(-3.333), np.int64(409))]
+case heights 1048576 551433967396
+max relative match gap 0.009999821609274201
+two-way sandwich, hit-difference scale 0.047481844491696935 -0.08710235558312972 0.09902647482432227
